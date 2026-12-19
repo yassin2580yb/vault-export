@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Yassin Library</title>
+<meta name="description" content="Yassin's personal work library">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Library">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="lock" class="lock">
+  <div class="lock-inner">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M11.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6.5z"/><path d="M14.6 9h2.6M14.6 12h2.6"/></svg>
+    </div>
+    <div class="kicker" id="lockKicker">PERSONAL WORK LIBRARY</div>
+    <h1 class="lock-title" id="lockTitle">Yassin Library</h1>
+    <p class="lock-hint" id="lockHint">Enter your passphrase</p>
+    <form id="lockForm" novalidate>
+      <input id="pass" class="field" type="password" placeholder="Passphrase" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <input id="pass2" class="field" type="password" placeholder="Confirm passphrase" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" hidden>
+      <button class="btn primary" id="lockBtn" type="submit">Unlock</button>
+      <button class="btn" id="bioBtn" type="button" hidden>Unlock with Face ID</button>
+      <button class="btn ghost" id="restoreBtn" type="button" hidden>Restore a backup</button>
+    </form>
+    <p class="lock-note" id="lockNote"></p>
+  </div>
+</section>
+
+<main id="app" class="app" hidden>
+  <header class="top">
+    <div class="brand"><div class="name">Yassin Library</div></div>
+    <div class="top-actions">
+      <button class="icon-btn" data-act="search" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      </button>
+      <button class="icon-btn" data-act="lock" aria-label="Lock">
+        <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.6"/><path d="M8.6 10.5V8a3.4 3.4 0 1 1 6.8 0v2.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="view" class="view"></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="sites">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="4.8" width="17" height="14.4" rx="3"/><path d="M3.5 9.2h17"/><path d="M7 7h.01M9.6 7h.01"/></svg><span>Sites</span>
+    </button>
+    <button class="tab" data-tab="payments">
+      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.4" rx="3"/><path d="M3 10.4h18"/><path d="M6.6 14.4h3.2"/></svg><span>Payments</span>
+    </button>
+    <button class="tab" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.6v2.1M12 18.3v2.1M4.8 12H2.7M21.3 12h-2.1M6.9 6.9 5.4 5.4M18.6 18.6l-1.5-1.5M6.9 17.1 5.4 18.6M18.6 5.4l-1.5 1.5"/></svg><span>Settings</span>
+    </button>
+  </nav>
+</main>
+
+<div id="sheetWrap" class="sheet-wrap" hidden>
+  <div class="scrim" data-act="closeSheet"></div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
